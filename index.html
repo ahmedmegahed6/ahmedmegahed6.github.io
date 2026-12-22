@@ -106,6 +106,22 @@
   .tool-tag { padding:0.3rem 0.8rem; border:1px solid var(--accent2); font-size:0.75rem; font-family:'Space Mono',monospace; color:var(--accent2); }
   .divider { border:none; border-top:1px solid var(--border); margin:0; }
 
+
+  /* TABS + GALLERY */
+  .tool-tabs { display:flex; flex-wrap:wrap; gap:0.8rem; margin-top:2rem; }
+  .tab-btn { font-family:'Space Mono',monospace; font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; padding:0.7rem 1.6rem; border:1.5px solid var(--accent); background:transparent; color:var(--accent); cursor:pointer; transition:all 0.25s; }
+  .tab-btn small { opacity:0.7; font-size:0.72rem; }
+  .tab-btn:hover { background:rgba(0,212,170,0.12); }
+  .tab-btn.active { background:var(--accent); color:var(--navy); }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; }
+  .gallery img { display:none; }
+  .gallery img.active { display:block; }
+  .gal-nav { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.8rem; }
+  .gal-btn { font-family:'Space Mono',monospace; font-size:0.72rem; padding:0.4rem 1rem; border:1px solid var(--accent2); background:transparent; color:var(--accent2); cursor:pointer; transition:all 0.2s; }
+  .gal-btn.active, .gal-btn:hover { background:var(--accent2); color:#fff; }
+  .btn-small { padding:0.6rem 1.4rem; font-size:0.78rem; margin-top:1.5rem; }
+
   /* EDUCATION */
   #education .inner { width:100%; max-width:1100px; margin:auto; }
   #education h2 { font-family:'DM Serif Display',serif; font-size:2.8rem; margin-bottom:3rem; }
@@ -267,56 +283,137 @@
     <div class="section-label">Projects</div>
     <h2>My <span style="color:var(--accent)">Work</span></h2>
 
-    <div class="projects-wrapper">
 
-      <!-- PROJECT 1 -->
+    <div class="tool-tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="tab-excel">Excel <small>(3)</small></button>
+      <button class="tab-btn" type="button" data-tab="tab-pbi">Power BI <small>(4)</small></button>
+      <button class="tab-btn" type="button" data-tab="tab-looker">Looker Studio <small>(1)</small></button>
+    </div>
+    <div class="tab-panel active" id="tab-excel">
+      <div class="projects-wrapper">
       <div class="project-card">
         <div class="project-media">
           <span class="project-badge">Excel</span>
-          <img src="sales_dashboard_demo.gif" alt="Sales Analysis Dashboard" class="project-gif">
+          <img src="sales_performance_dashboard.gif" alt="Sales Performance Dashboard" class="project-gif" loading="lazy">
         </div>
         <div class="project-info">
           <div class="project-num">// Project 01</div>
-          <h3>Sales Analysis <span>Project</span></h3>
-          <ul class="project-points">
-            <li>Analyzed 9,994 sales records to identify trends across sales, profit, products, customers, regions, and time.</li>
-            <li>Built an interactive Excel dashboard using Pivot Tables, Pivot Charts, and Slicers for dynamic sales and profit analysis.</li>
-            <li>Generated actionable insights from $2.30M in sales and $286K in profit, supporting data-driven business decisions.</li>
-          </ul>
-          <div class="tools-list">
-            <span class="tool-tag">Excel</span>
-            <span class="tool-tag">Pivot Tables</span>
-            <span class="tool-tag">Pivot Charts</span>
-            <span class="tool-tag">Slicers</span>
-          </div>
+          <h3>Sales Performance <span>Dashboard</span></h3>
+          <ul class="project-points"><li>Analyzed 8,000 orders (2024–2025) for an electronics and home appliances retailer with 7 branches across Egypt: EGP 148.3M revenue, EGP 16M net profit (10.8% margin), and +18% revenue growth.</li><li>Found that TVs lost EGP 1.6M (-8% margin) because of discounts: sales break even at a 10% discount and turn into losses at 15% or more. Capping TV discounts at 10% would have reached at least break-even.</li><li>Showed that top revenue is not top margin (Mobiles 10% vs. Accessories 44%), that Port Said runs a 13% margin vs. about 10.5% elsewhere, and that installments have the lowest margin (9.6% vs. 12.3% for cash).</li></ul>
+          <div class="tools-list"><span class="tool-tag">Excel</span><span class="tool-tag">Power Query</span><span class="tool-tag">ETL</span><span class="tool-tag">Pivot Tables</span></div>
+          
         </div>
       </div>
-
       <hr class="divider">
 
-      <!-- PROJECT 2 -->
       <div class="project-card reverse">
         <div class="project-media">
-          <span class="project-badge">Power BI</span>
-          <img src="retail_sales.gif" alt="Retail Sales Dashboard" class="project-gif">
+          <span class="project-badge">Excel</span>
+          <img src="hr.gif" alt="HR Employee Workforce Analytics" class="project-gif" loading="lazy">
         </div>
         <div class="project-info">
           <div class="project-num">// Project 02</div>
-          <h3>Retail Sales & Marketing <span>Campaign Analysis</span></h3>
-          <ul class="project-points">
-            <li>Analyzed an e-commerce store's sales performance and discovered significant seasonal variation, where Q1 generated over twice the revenue of Q2, highlighting a strong decline in later quarters.</li>
-            <li>Identified key customer segments, finding that 18-year-old customers were the highest purchasing group, while free membership users dominated transactions, leading to recommendations for targeted promotions to increase underperforming segments.</li>
-            <li>Evaluated marketing campaign performance and acquisition channels, revealing that out of 26K views only 5K conversions, and analyzed product categories and reviews to identify factors behind declining sales and improve campaign effectiveness.</li>
-          </ul>
-          <div class="tools-list">
-            <span class="tool-tag">Power BI</span>
-            <span class="tool-tag">DAX</span>
-            <span class="tool-tag">Data Modeling</span>
-            <span class="tool-tag">Dashboard</span>
-          </div>
+          <h3>HR Employee Workforce <span>Analytics</span></h3>
+          <ul class="project-points"><li>Built an HR dashboard covering 740 employees: total compensation of about 37.8M, an average of 51,123 per employee, and an average job rating of 3.2 out of 5. Only 53% are on full-time status.</li><li>Manufacturing is the largest department with roughly 150 employees (about one-fifth of the workforce). 46% of employees sit in the top two rating tiers, while 257 (about 35%) fall into ratings 1 and 2, which calls for a focused training plan.</li><li>Showed that hiring from 2003 to 2018 moved in waves rather than steady growth, and broke down headcount across six buildings and the benefit plans.</li></ul>
+          <div class="tools-list"><span class="tool-tag">Excel</span><span class="tool-tag">Pivot Tables</span><span class="tool-tag">Dashboard</span><span class="tool-tag">HR Analytics</span></div>
+          
         </div>
       </div>
+      <hr class="divider">
 
+      <div class="project-card">
+        <div class="project-media">
+          <span class="project-badge">Excel</span>
+          <img src="sales_dashboard_demo.gif" alt="Sales Analysis Dashboard" class="project-gif" loading="lazy">
+        </div>
+        <div class="project-info">
+          <div class="project-num">// Project 03</div>
+          <h3>Sales Analysis <span>Project</span></h3>
+          <ul class="project-points"><li>Analyzed 9,994 sales records to identify trends across sales, profit, products, customers, regions, and time.</li><li>Built an interactive Excel dashboard using Pivot Tables, Pivot Charts, and Slicers for dynamic sales and profit analysis.</li><li>Generated actionable insights from $2.30M in sales and $286K in profit, supporting data-driven business decisions.</li></ul>
+          <div class="tools-list"><span class="tool-tag">Excel</span><span class="tool-tag">Pivot Tables</span><span class="tool-tag">Pivot Charts</span><span class="tool-tag">Slicers</span></div>
+          
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-pbi">
+      <div class="projects-wrapper">
+      <div class="project-card">
+        <div class="project-media">
+          <span class="project-badge">Power BI</span>
+          <div class="gallery"><img src="mcit_dash_1.png" alt="T2 Cafe Sales Overview" class="project-gif active" loading="lazy"><img src="mcit_dash_2.png" alt="T2 Cafe Employees" class="project-gif" loading="lazy"><div class="gal-nav"><button class="gal-btn active" type="button">Sales</button><button class="gal-btn" type="button">Employees</button></div></div>
+        </div>
+        <div class="project-info">
+          <div class="project-num">// Project 01</div>
+          <h3>T2 Cafe: Sales &amp; Workforce <span>Analytics</span></h3>
+          <ul class="project-points"><li>Built a star-schema data model with a sales fact table (9,514 transactions) and dimension tables for products, dates, locations, payment methods, and employees (688), with DAX measures such as Revenue MoM %, Takeaway %, and Top Product.</li><li>Sales dashboard: 85K total revenue, 8.92 average transaction, and 29K units sold. Salad is the top product by revenue, and Food earns more than Beverages.</li><li>Workforce dashboard: 688 employees, 2.1K average monthly salary, 17M annual payroll, and 7 years average tenure. Manufacturing is the largest department, Egypt has the most employees, and 65% of the team is male.</li></ul>
+          <div class="tools-list"><span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">Data Modeling</span><span class="tool-tag">Star Schema</span></div>
+          
+        </div>
+      </div>
+      <hr class="divider">
+
+      <div class="project-card reverse">
+        <div class="project-media">
+          <span class="project-badge">Power BI</span>
+          <img src="weather_dashboard.gif" alt="Weather Dashboard" class="project-gif" loading="lazy">
+        </div>
+        <div class="project-info">
+          <div class="project-num">// Project 02</div>
+          <h3>Weather <span>Dashboard</span></h3>
+          <ul class="project-points"><li>Built a live weather dashboard for Cairo, Alexandria, Aswan, Port Said, Marsa Matrouh, and Luxor, with data pulled from an API so it updates automatically.</li><li>Covers current temperature, the weekly forecast, daily min and max, sunrise and sunset times, humidity, wind speed, and UV index, so anyone can understand the weather in seconds.</li><li>Added an Air Quality Index with pollutant indicators, color-coded by DAX measures that drive the colors and messages. Data was pulled and cleaned with Power Query, then modeled and linked across tables.</li></ul>
+          <div class="tools-list"><span class="tool-tag">Power BI</span><span class="tool-tag">Power Query</span><span class="tool-tag">DAX</span><span class="tool-tag">Data Modeling</span><span class="tool-tag">API</span><span class="tool-tag">JSON</span></div>
+          
+        </div>
+      </div>
+      <hr class="divider">
+
+      <div class="project-card">
+        <div class="project-media">
+          <span class="project-badge">Power BI</span>
+          <img src="train.gif" alt="Telecom Customer Churn Analysis" class="project-gif" loading="lazy">
+        </div>
+        <div class="project-info">
+          <div class="project-num">// Project 03</div>
+          <h3>Telecom Customer <span>Churn Analysis</span></h3>
+          <ul class="project-points"><li>Analyzed 7,043 telecom customers: 1,869 left the company, a churn rate of 26.5%, tracked with DAX measures for churn rate, retained customers, and average tenure.</li><li>Churn is highest for month-to-month contracts (42.7% vs. 2.8% on two-year contracts), fiber optic customers (41.9%), and electronic check payers (45.3%).</li><li>Customers in their first 12 months churn at 47.4%, falling to 6.6% after five years. Customers who left paid more per month on average (74.4 vs. 61.3).</li></ul>
+          <div class="tools-list"><span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">Data Modeling</span><span class="tool-tag">Dashboard</span></div>
+          
+        </div>
+      </div>
+      <hr class="divider">
+
+      <div class="project-card reverse">
+        <div class="project-media">
+          <span class="project-badge">Power BI</span>
+          <img src="retail_sales.gif" alt="Retail Sales Dashboard" class="project-gif" loading="lazy">
+        </div>
+        <div class="project-info">
+          <div class="project-num">// Project 04</div>
+          <h3>Retail Sales &amp; Marketing <span>Campaign Analysis</span></h3>
+          <ul class="project-points"><li>Analyzed an e-commerce store's sales performance and discovered significant seasonal variation, where Q1 generated over twice the revenue of Q2, highlighting a strong decline in later quarters.</li><li>Identified key customer segments, finding that 18-year-old customers were the highest purchasing group, while free membership users dominated transactions, leading to recommendations for targeted promotions to increase underperforming segments.</li><li>Evaluated marketing campaign performance and acquisition channels, revealing that out of 26K views only 5K conversions, and analyzed product categories and reviews to identify factors behind declining sales and improve campaign effectiveness.</li></ul>
+          <div class="tools-list"><span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">Data Modeling</span><span class="tool-tag">Dashboard</span></div>
+          
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-looker">
+      <div class="projects-wrapper">
+      <div class="project-card">
+        <div class="project-media">
+          <span class="project-badge">Looker Studio</span>
+          <div class="gallery"><img src="dash1.png" alt="Medical Lab Executive page" class="project-gif active" loading="lazy"><img src="dash2.png" alt="Medical Lab Financial page" class="project-gif" loading="lazy"><img src="dash3.png" alt="Medical Lab Operation page" class="project-gif" loading="lazy"><div class="gal-nav"><button class="gal-btn active" type="button">Executive</button><button class="gal-btn" type="button">Financial</button><button class="gal-btn" type="button">Operation</button></div></div>
+        </div>
+        <div class="project-info">
+          <div class="project-num">// Project 01</div>
+          <h3>Medical Lab <span>Analytics</span></h3>
+          <ul class="project-points"><li>Built a 3-page linked dashboard (Executive, Financial, Operation) for a medical laboratory: 3,000 orders across 4 branches in Ismailia, Port Said, and Suez, with filters and a reset button.</li><li>Net revenue was 757K EGP and 65.3% of results were delivered on time. Discounts cost 117K EGP, which is 13.8% of the gross price.</li><li>Home sample collection is the biggest problem: 67% of its orders arrived late vs. 29% for walk-ins. Satisfaction drops from 4.8 out of 5 when results are on time to about 3 when they are over an hour late.</li></ul>
+          <div class="tools-list"><span class="tool-tag">Looker Studio</span><span class="tool-tag">Google Sheets</span><span class="tool-tag">Dashboard</span></div>
+          <a href="https://datastudio.google.com/reporting/9d93feb9-7d9c-4d06-a861-614a7fd2e4ec" class="btn btn-small" target="_blank" rel="noopener">View Live Dashboard</a>
+        </div>
+      </div>
+      </div>
     </div>
   </div>
 </section>
@@ -431,6 +528,26 @@
 <script>
   function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
   function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+  document.querySelectorAll('.gallery').forEach(g => {
+    const imgs = g.querySelectorAll('img');
+    const btns = g.querySelectorAll('.gal-btn');
+    btns.forEach((b, i) => b.addEventListener('click', () => {
+      imgs.forEach(im => im.classList.remove('active'));
+      btns.forEach(x => x.classList.remove('active'));
+      imgs[i].classList.add('active');
+      b.classList.add('active');
+    }));
+  });
 
   const bars = document.querySelectorAll('.skill-fill');
   const widths = Array.from(bars).map(b => b.style.width);
