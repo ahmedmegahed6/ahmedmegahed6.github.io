@@ -142,7 +142,11 @@
   /* SKILLS */
   #skills .inner { width:100%; max-width:1100px; margin:auto; }
   #skills h2 { font-family:'DM Serif Display',serif; font-size:2.8rem; margin-bottom:3rem; }
-  .skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+  .skills-list { background:var(--card); border:1px solid var(--border); padding:0.5rem 2rem; }
+  .skill-row { display:grid; grid-template-columns:180px 1fr; gap:1.5rem; align-items:center; padding:1.2rem 0; border-bottom:1px solid var(--border); }
+  .skill-row:last-child { border-bottom:none; }
+  .skill-row-name { font-size:1rem; font-weight:600; color:var(--text); padding-left:1rem; border-left:3px solid var(--accent); }
+  .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
   .skill-group { background:var(--card); border:1px solid var(--border); padding:2rem; }
   .skill-group-title { font-family:'Space Mono',monospace; font-size:0.75rem; color:var(--accent); letter-spacing:2px; text-transform:uppercase; margin-bottom:1.5rem; padding-bottom:0.8rem; border-bottom:1px solid var(--border); }
   .skill-item { margin-bottom:1.2rem; }
@@ -198,6 +202,8 @@
     .edu-card { grid-template-columns:1fr; gap:1.5rem; }
     .edu-logo-box { width:120px; height:120px; }
     .skills-grid { grid-template-columns:1fr; }
+    .skill-row { grid-template-columns:1fr; gap:0.8rem; }
+    .skills-list { padding:0.5rem 1.2rem; }
     .contact-cards { grid-template-columns:1fr; max-width:400px; margin-left:auto; margin-right:auto; }
     section { padding:80px 5vw 60px; min-height:auto; }
     #education h2, #skills h2, #experience h2, #projects h2 { font-size:2rem; margin-bottom:2rem; }
@@ -247,7 +253,7 @@
     <div class="hero-text">
       <div class="section-label">Portfolio — Data Analyst</div>
       <h1>Ahmed<br><span>Megahed</span></h1>
-      <div class="hero-title-tag">// Junior Data Analyst</div>
+      <div class="hero-title-tag">Junior Data Analyst</div>
       <p class="hero-message">Data Analyst helping businesses analyze sales data with many tools to identify growth opportunities, improve performance, and increase revenue with measurable insights within 2–5 days.</p>
       <a href="#projects" class="btn">View My Work</a>
       <a href="#contact" class="btn btn-solid">Contact Me</a>
@@ -301,7 +307,7 @@
           <img src="sales_performance_dashboard.gif" alt="Sales Performance Dashboard" class="project-gif zoomable" loading="lazy">
         </div>
         <div class="project-info">
-          <div class="project-num">// Project 01</div>
+          <div class="project-num">Project 01</div>
           <h3>Sales Performance <span>Dashboard</span></h3>
           <ul class="project-points"><li>Analyzed 8,000 orders (2024–2025) for an electronics and home appliances retailer with 7 branches across Egypt: EGP 148.3M revenue, EGP 16M net profit (10.8% margin), and +18% revenue growth.</li><li>Found that TVs lost EGP 1.6M (-8% margin) because of discounts: sales break even at a 10% discount and turn into losses at 15% or more. Capping TV discounts at 10% would have reached at least break-even.</li><li>Showed that top revenue is not top margin (Mobiles 10% vs. Accessories 44%), that Port Said runs a 13% margin vs. about 10.5% elsewhere, and that installments have the lowest margin (9.6% vs. 12.3% for cash).</li></ul>
           <div class="tools-list"><span class="tool-tag">Excel</span><span class="tool-tag">Power Query</span><span class="tool-tag">ETL</span><span class="tool-tag">Pivot Tables</span></div>
@@ -316,7 +322,7 @@
           <img src="hr.gif" alt="HR Employee Workforce Analytics" class="project-gif zoomable" loading="lazy">
         </div>
         <div class="project-info">
-          <div class="project-num">// Project 02</div>
+          <div class="project-num">Project 02</div>
           <h3>HR Employee Workforce <span>Analytics</span></h3>
           <ul class="project-points"><li>Built an HR dashboard covering 740 employees: total compensation of about 37.8M, an average of 51,123 per employee, and an average job rating of 3.2 out of 5. Only 53% are on full-time status.</li><li>Manufacturing is the largest department with roughly 150 employees (about one-fifth of the workforce). 46% of employees sit in the top two rating tiers, while 257 (about 35%) fall into ratings 1 and 2, which calls for a focused training plan.</li><li>Showed that hiring from 2003 to 2018 moved in waves rather than steady growth, and broke down headcount across six buildings and the benefit plans.</li></ul>
           <div class="tools-list"><span class="tool-tag">Excel</span><span class="tool-tag">Pivot Tables</span><span class="tool-tag">Dashboard</span><span class="tool-tag">HR Analytics</span></div>
@@ -331,7 +337,7 @@
           <img src="sales_dashboard_demo.gif" alt="Sales Analysis Dashboard" class="project-gif zoomable" loading="lazy">
         </div>
         <div class="project-info">
-          <div class="project-num">// Project 03</div>
+          <div class="project-num">Project 03</div>
           <h3>Sales Analysis <span>Project</span></h3>
           <ul class="project-points"><li>Analyzed 9,994 sales records to identify trends across sales, profit, products, customers, regions, and time.</li><li>Built an interactive Excel dashboard using Pivot Tables, Pivot Charts, and Slicers for dynamic sales and profit analysis.</li><li>Generated actionable insights from $2.30M in sales and $286K in profit, supporting data-driven business decisions.</li></ul>
           <div class="tools-list"><span class="tool-tag">Excel</span><span class="tool-tag">Pivot Tables</span><span class="tool-tag">Pivot Charts</span><span class="tool-tag">Slicers</span></div>
@@ -345,7 +351,7 @@
       <div class="projects-wrapper">
       <div class="project-card wide">
         <div class="project-info">
-          <div class="project-num">// Project 01</div>
+          <div class="project-num">Project 01</div>
           <h3>T2 Cafe: Sales &amp; Workforce <span>Analytics</span></h3>
           <ul class="project-points"><li>Built a star-schema data model with a sales fact table (9,514 transactions) and dimension tables for products, dates, locations, payment methods, and employees (688), with DAX measures such as Revenue MoM %, Takeaway %, and Top Product.</li><li>Sales dashboard: 85K total revenue, 8.92 average transaction, and 29K units sold. Salad is the top product by revenue, and Food earns more than Beverages.</li><li>Workforce dashboard: 688 employees, 2.1K average monthly salary, 17M annual payroll, and 7 years average tenure. Manufacturing is the largest department, Egypt has the most employees, and 65% of the team is male.</li></ul>
           <div class="tools-list"><span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">Data Modeling</span><span class="tool-tag">Star Schema</span></div>
@@ -361,7 +367,7 @@
           <img src="weather_dashboard.gif" alt="Weather Dashboard" class="project-gif zoomable" loading="lazy">
         </div>
         <div class="project-info">
-          <div class="project-num">// Project 02</div>
+          <div class="project-num">Project 02</div>
           <h3>Weather <span>Dashboard</span></h3>
           <ul class="project-points"><li>Built a live weather dashboard for Cairo, Alexandria, Aswan, Port Said, Marsa Matrouh, and Luxor, with data pulled from an API so it updates automatically.</li><li>Covers current temperature, the weekly forecast, daily min and max, sunrise and sunset times, humidity, wind speed, and UV index, so anyone can understand the weather in seconds.</li><li>Added an Air Quality Index with pollutant indicators, color-coded by DAX measures that drive the colors and messages. Data was pulled and cleaned with Power Query, then modeled and linked across tables.</li></ul>
           <div class="tools-list"><span class="tool-tag">Power BI</span><span class="tool-tag">Power Query</span><span class="tool-tag">DAX</span><span class="tool-tag">Data Modeling</span><span class="tool-tag">API</span><span class="tool-tag">JSON</span></div>
@@ -376,7 +382,7 @@
           <img src="train.gif" alt="Telecom Customer Churn Analysis" class="project-gif zoomable" loading="lazy">
         </div>
         <div class="project-info">
-          <div class="project-num">// Project 03</div>
+          <div class="project-num">Project 03</div>
           <h3>Telecom Customer <span>Churn Analysis</span></h3>
           <ul class="project-points"><li>Analyzed 7,043 telecom customers: 1,869 left the company, a churn rate of 26.5%, tracked with DAX measures for churn rate, retained customers, and average tenure.</li><li>Churn is highest for month-to-month contracts (42.7% vs. 2.8% on two-year contracts), fiber optic customers (41.9%), and electronic check payers (45.3%).</li><li>Customers in their first 12 months churn at 47.4%, falling to 6.6% after five years. Customers who left paid more per month on average (74.4 vs. 61.3).</li></ul>
           <div class="tools-list"><span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">Data Modeling</span><span class="tool-tag">Dashboard</span></div>
@@ -391,7 +397,7 @@
           <img src="retail_sales.gif" alt="Retail Sales Dashboard" class="project-gif zoomable" loading="lazy">
         </div>
         <div class="project-info">
-          <div class="project-num">// Project 04</div>
+          <div class="project-num">Project 04</div>
           <h3>Retail Sales &amp; Marketing <span>Campaign Analysis</span></h3>
           <ul class="project-points"><li>Analyzed an e-commerce store's sales performance and discovered significant seasonal variation, where Q1 generated over twice the revenue of Q2, highlighting a strong decline in later quarters.</li><li>Identified key customer segments, finding that 18-year-old customers were the highest purchasing group, while free membership users dominated transactions, leading to recommendations for targeted promotions to increase underperforming segments.</li><li>Evaluated marketing campaign performance and acquisition channels, revealing that out of 26K views only 5K conversions, and analyzed product categories and reviews to identify factors behind declining sales and improve campaign effectiveness.</li></ul>
           <div class="tools-list"><span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">Data Modeling</span><span class="tool-tag">Dashboard</span></div>
@@ -405,7 +411,7 @@
       <div class="projects-wrapper">
       <div class="project-card wide">
         <div class="project-info">
-          <div class="project-num">// Project 01</div>
+          <div class="project-num">Project 01</div>
           <h3>Medical Lab <span>Analytics</span></h3>
           <ul class="project-points"><li>Built a 3-page linked dashboard (Executive, Financial, Operation) for a medical laboratory: 3,000 orders across 4 branches in Ismailia, Port Said, and Suez, with filters and a reset button.</li><li>Net revenue was 757K EGP and 65.3% of results were delivered on time. Discounts cost 117K EGP, which is 13.8% of the gross price.</li><li>Home sample collection is the biggest problem: 67% of its orders arrived late vs. 29% for walk-ins. Satisfaction drops from 4.8 out of 5 when results are on time to about 3 when they are over an hour late.</li></ul>
           <div class="tools-list"><span class="tool-tag">Looker Studio</span><span class="tool-tag">Google Sheets</span><span class="tool-tag">Dashboard</span></div>
@@ -433,7 +439,7 @@
         <div class="degree">Faculty of Management Technology & Information Systems</div>
         <div class="dept">Business Information System Department (BIS)</div>
         <div class="gpa">GPA: 3.0</div>
-        <div class="year">// 2023 — 2027</div>
+        <div class="year">2023 — 2027</div>
       </div>
     </div>
   </div>
@@ -445,24 +451,15 @@
   <div class="inner">
     <div class="section-label">Skills</div>
     <h2 style="font-family:'DM Serif Display',serif; font-size:2.8rem; margin-bottom:3rem;">My <span style="color:var(--accent)">Toolkit</span></h2>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <div class="skill-group-title">// Technical Skills</div>
-        <div class="skill-item"><div class="skill-name">Excel <span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Power BI <span>100%</span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Tableau <span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">SQL <span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Python <span>70%</span></div><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">// Soft Skills</div>
-        <ul class="soft-list">
-          <li>Problem Solving</li>
-          <li>Critical Thinking</li>
-          <li>Team Work</li>
-          <li>Communication</li>
-        </ul>
-      </div>
+    <div class="skills-list">
+      <div class="skill-row"><div class="skill-row-name">Excel</div><div class="tools-list"><span class="tool-tag">Pivot Tables</span><span class="tool-tag">Pivot Charts</span><span class="tool-tag">Slicers</span><span class="tool-tag">Power Query</span><span class="tool-tag">Dashboards</span></div></div>
+      <div class="skill-row"><div class="skill-row-name">Power BI</div><div class="tools-list"><span class="tool-tag">DAX</span><span class="tool-tag">Power Query</span><span class="tool-tag">Data Modeling</span><span class="tool-tag">Star Schema</span><span class="tool-tag">Dashboards</span></div></div>
+      <div class="skill-row"><div class="skill-row-name">SQL</div><div class="tools-list"><span class="tool-tag">Querying Data</span><span class="tool-tag">Joins</span><span class="tool-tag">Aggregations</span></div></div>
+      <div class="skill-row"><div class="skill-row-name">Python</div><div class="tools-list"><span class="tool-tag">Pandas</span><span class="tool-tag">NumPy</span><span class="tool-tag">Data Cleaning</span></div></div>
+      <div class="skill-row"><div class="skill-row-name">Tableau</div><div class="tools-list"><span class="tool-tag">Dashboards</span><span class="tool-tag">Data Visualization</span></div></div>
+      <div class="skill-row"><div class="skill-row-name">Google Sheets</div><div class="tools-list"><span class="tool-tag">Data Preparation</span><span class="tool-tag">Formulas</span></div></div>
+      <div class="skill-row"><div class="skill-row-name">Looker Studio</div><div class="tools-list"><span class="tool-tag">Interactive Dashboards</span><span class="tool-tag">Filters</span><span class="tool-tag">Page Navigation</span></div></div>
+      <div class="skill-row"><div class="skill-row-name">Soft Skills</div><div class="tools-list"><span class="tool-tag">Problem Solving</span><span class="tool-tag">Critical Thinking</span><span class="tool-tag">Team Work</span><span class="tool-tag">Communication</span></div></div>
     </div>
   </div>
 </section>
@@ -474,6 +471,10 @@
     <div class="section-label">Courses & Certifications</div>
     <h2 style="font-family:'DM Serif Display',serif; font-size:2.8rem; margin-bottom:3rem;">Learning <span style="color:var(--accent)">Journey</span></h2>
     <ul class="soft-list" style="background:var(--card); border:1px solid var(--border); padding:1.5rem 2rem; list-style:none;">
+      <li style="padding:1rem 0; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:1rem; color:var(--text); font-size:0.95rem;">
+        <span style="color:var(--accent); font-size:1rem;">▹</span>
+        <span><strong>Data Analyst Associate</strong> — DataCamp</span>
+      </li>
       <li style="padding:1rem 0; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:1rem; color:var(--text); font-size:0.95rem;">
         <span style="color:var(--accent); font-size:1rem;">▹</span>
         <span><strong>Data Analysis Trainee</strong> — National Telecommunication Institute (NTI)</span>
@@ -540,19 +541,6 @@
   }));
   lb.addEventListener('click', () => lb.classList.remove('open'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
-
-  const bars = document.querySelectorAll('.skill-fill');
-  const widths = Array.from(bars).map(b => b.style.width);
-  bars.forEach(b => b.style.width = '0');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const idx = Array.from(bars).indexOf(entry.target);
-        setTimeout(() => { entry.target.style.width = widths[idx]; }, 100);
-      }
-    });
-  }, { threshold: 0.3 });
-  bars.forEach(b => observer.observe(b));
 
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
