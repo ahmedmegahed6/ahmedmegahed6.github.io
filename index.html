@@ -107,19 +107,23 @@
   .divider { border:none; border-top:1px solid var(--border); margin:0; }
 
 
-  /* TABS + GALLERY */
-  .tool-tabs { display:flex; flex-wrap:wrap; gap:0.8rem; margin-top:2rem; }
-  .tab-btn { font-family:'Space Mono',monospace; font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; padding:0.7rem 1.6rem; border:1.5px solid var(--accent); background:transparent; color:var(--accent); cursor:pointer; transition:all 0.25s; }
-  .tab-btn small { opacity:0.7; font-size:0.72rem; }
-  .tab-btn:hover { background:rgba(0,212,170,0.12); }
-  .tab-btn.active { background:var(--accent); color:var(--navy); }
-  .tab-panel { display:none; }
-  .tab-panel.active { display:block; }
-  .gallery img { display:none; }
-  .gallery img.active { display:block; }
-  .gal-nav { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.8rem; }
-  .gal-btn { font-family:'Space Mono',monospace; font-size:0.72rem; padding:0.4rem 1rem; border:1px solid var(--accent2); background:transparent; color:var(--accent2); cursor:pointer; transition:all 0.2s; }
-  .gal-btn.active, .gal-btn:hover { background:var(--accent2); color:#fff; }
+  /* PROJECT GROUPS */
+  .jump-nav { display:flex; flex-wrap:wrap; gap:0.8rem; margin-top:1.5rem; }
+  .jump-nav a { font-family:'Space Mono',monospace; font-size:0.78rem; letter-spacing:1px; text-transform:uppercase; padding:0.5rem 1.2rem; border:1px solid var(--accent); color:var(--accent); text-decoration:none; transition:all 0.2s; }
+  .jump-nav a:hover { background:var(--accent); color:var(--navy); }
+  .tool-group { margin-top:5rem; scroll-margin-top:90px; }
+  .tool-group:first-of-type { margin-top:3rem; }
+  .group-title { font-family:'DM Serif Display',serif; font-size:2.2rem; color:var(--accent); padding-bottom:0.8rem; border-bottom:1px solid var(--border); }
+  .group-title small { font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--muted); letter-spacing:1px; margin-left:0.8rem; }
+  .tool-group .projects-wrapper { margin-top:2.5rem; }
+  .project-card.wide { grid-template-columns:1fr; gap:2rem; }
+  .media-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem; }
+  .media-grid figure { position:relative; margin:0; }
+  .media-grid figcaption { font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--muted); margin-top:0.5rem; letter-spacing:1px; }
+  .zoomable { cursor:zoom-in; }
+  .lightbox { display:none; position:fixed; inset:0; z-index:200; background:rgba(5,8,16,0.92); align-items:center; justify-content:center; padding:2rem; cursor:zoom-out; }
+  .lightbox.open { display:flex; }
+  .lightbox img { max-width:100%; max-height:100%; border:1px solid var(--border); }
   .btn-small { padding:0.6rem 1.4rem; font-size:0.78rem; margin-top:1.5rem; }
 
   /* EDUCATION */
@@ -284,17 +288,17 @@
     <h2>My <span style="color:var(--accent)">Work</span></h2>
 
 
-    <div class="tool-tabs" role="tablist">
-      <button class="tab-btn active" type="button" data-tab="tab-excel">Excel <small>(3)</small></button>
-      <button class="tab-btn" type="button" data-tab="tab-pbi">Power BI <small>(4)</small></button>
-      <button class="tab-btn" type="button" data-tab="tab-looker">Looker Studio <small>(1)</small></button>
+
+    <div class="jump-nav">
+      <a href="#g-excel">Excel</a><a href="#g-pbi">Power BI</a><a href="#g-looker">Looker Studio</a>
     </div>
-    <div class="tab-panel active" id="tab-excel">
+    <div class="tool-group" id="g-excel">
+      <h3 class="group-title">Excel <small>3 projects</small></h3>
       <div class="projects-wrapper">
       <div class="project-card">
         <div class="project-media">
           <span class="project-badge">Excel</span>
-          <img src="sales_performance_dashboard.gif" alt="Sales Performance Dashboard" class="project-gif" loading="lazy">
+          <img src="sales_performance_dashboard.gif" alt="Sales Performance Dashboard" class="project-gif zoomable" loading="lazy">
         </div>
         <div class="project-info">
           <div class="project-num">// Project 01</div>
@@ -309,7 +313,7 @@
       <div class="project-card reverse">
         <div class="project-media">
           <span class="project-badge">Excel</span>
-          <img src="hr.gif" alt="HR Employee Workforce Analytics" class="project-gif" loading="lazy">
+          <img src="hr.gif" alt="HR Employee Workforce Analytics" class="project-gif zoomable" loading="lazy">
         </div>
         <div class="project-info">
           <div class="project-num">// Project 02</div>
@@ -324,7 +328,7 @@
       <div class="project-card">
         <div class="project-media">
           <span class="project-badge">Excel</span>
-          <img src="sales_dashboard_demo.gif" alt="Sales Analysis Dashboard" class="project-gif" loading="lazy">
+          <img src="sales_dashboard_demo.gif" alt="Sales Analysis Dashboard" class="project-gif zoomable" loading="lazy">
         </div>
         <div class="project-info">
           <div class="project-num">// Project 03</div>
@@ -336,13 +340,10 @@
       </div>
       </div>
     </div>
-    <div class="tab-panel" id="tab-pbi">
+    <div class="tool-group" id="g-pbi">
+      <h3 class="group-title">Power BI <small>4 projects</small></h3>
       <div class="projects-wrapper">
-      <div class="project-card">
-        <div class="project-media">
-          <span class="project-badge">Power BI</span>
-          <div class="gallery"><img src="mcit_dash_1.png" alt="T2 Cafe Sales Overview" class="project-gif active" loading="lazy"><img src="mcit_dash_2.png" alt="T2 Cafe Employees" class="project-gif" loading="lazy"><div class="gal-nav"><button class="gal-btn active" type="button">Sales</button><button class="gal-btn" type="button">Employees</button></div></div>
-        </div>
+      <div class="project-card wide">
         <div class="project-info">
           <div class="project-num">// Project 01</div>
           <h3>T2 Cafe: Sales &amp; Workforce <span>Analytics</span></h3>
@@ -350,13 +351,14 @@
           <div class="tools-list"><span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">Data Modeling</span><span class="tool-tag">Star Schema</span></div>
           
         </div>
+        <div class="media-grid"><figure><span class="project-badge">Power BI</span><img src="mcit_dash_1.png" alt="T2 Cafe Sales Overview" class="project-gif zoomable" loading="lazy"><figcaption>Sales</figcaption></figure><figure><img src="mcit_dash_2.png" alt="T2 Cafe Employees" class="project-gif zoomable" loading="lazy"><figcaption>Employees</figcaption></figure></div>
       </div>
       <hr class="divider">
 
       <div class="project-card reverse">
         <div class="project-media">
           <span class="project-badge">Power BI</span>
-          <img src="weather_dashboard.gif" alt="Weather Dashboard" class="project-gif" loading="lazy">
+          <img src="weather_dashboard.gif" alt="Weather Dashboard" class="project-gif zoomable" loading="lazy">
         </div>
         <div class="project-info">
           <div class="project-num">// Project 02</div>
@@ -371,7 +373,7 @@
       <div class="project-card">
         <div class="project-media">
           <span class="project-badge">Power BI</span>
-          <img src="train.gif" alt="Telecom Customer Churn Analysis" class="project-gif" loading="lazy">
+          <img src="train.gif" alt="Telecom Customer Churn Analysis" class="project-gif zoomable" loading="lazy">
         </div>
         <div class="project-info">
           <div class="project-num">// Project 03</div>
@@ -386,7 +388,7 @@
       <div class="project-card reverse">
         <div class="project-media">
           <span class="project-badge">Power BI</span>
-          <img src="retail_sales.gif" alt="Retail Sales Dashboard" class="project-gif" loading="lazy">
+          <img src="retail_sales.gif" alt="Retail Sales Dashboard" class="project-gif zoomable" loading="lazy">
         </div>
         <div class="project-info">
           <div class="project-num">// Project 04</div>
@@ -398,13 +400,10 @@
       </div>
       </div>
     </div>
-    <div class="tab-panel" id="tab-looker">
+    <div class="tool-group" id="g-looker">
+      <h3 class="group-title">Looker Studio <small>1 project</small></h3>
       <div class="projects-wrapper">
-      <div class="project-card">
-        <div class="project-media">
-          <span class="project-badge">Looker Studio</span>
-          <div class="gallery"><img src="dash1.png" alt="Medical Lab Executive page" class="project-gif active" loading="lazy"><img src="dash2.png" alt="Medical Lab Financial page" class="project-gif" loading="lazy"><img src="dash3.png" alt="Medical Lab Operation page" class="project-gif" loading="lazy"><div class="gal-nav"><button class="gal-btn active" type="button">Executive</button><button class="gal-btn" type="button">Financial</button><button class="gal-btn" type="button">Operation</button></div></div>
-        </div>
+      <div class="project-card wide">
         <div class="project-info">
           <div class="project-num">// Project 01</div>
           <h3>Medical Lab <span>Analytics</span></h3>
@@ -412,6 +411,7 @@
           <div class="tools-list"><span class="tool-tag">Looker Studio</span><span class="tool-tag">Google Sheets</span><span class="tool-tag">Dashboard</span></div>
           <a href="https://datastudio.google.com/reporting/9d93feb9-7d9c-4d06-a861-614a7fd2e4ec" class="btn btn-small" target="_blank" rel="noopener">View Live Dashboard</a>
         </div>
+        <div class="media-grid"><figure><span class="project-badge">Looker Studio</span><img src="dash1.png" alt="Medical Lab Executive page" class="project-gif zoomable" loading="lazy"><figcaption>Executive</figcaption></figure><figure><img src="dash2.png" alt="Medical Lab Financial page" class="project-gif zoomable" loading="lazy"><figcaption>Financial</figcaption></figure><figure><img src="dash3.png" alt="Medical Lab Operation page" class="project-gif zoomable" loading="lazy"><figcaption>Operation</figcaption></figure></div>
       </div>
       </div>
     </div>
@@ -530,24 +530,16 @@
   function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
 
 
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.tab).classList.add('active');
-    });
-  });
-  document.querySelectorAll('.gallery').forEach(g => {
-    const imgs = g.querySelectorAll('img');
-    const btns = g.querySelectorAll('.gal-btn');
-    btns.forEach((b, i) => b.addEventListener('click', () => {
-      imgs.forEach(im => im.classList.remove('active'));
-      btns.forEach(x => x.classList.remove('active'));
-      imgs[i].classList.add('active');
-      b.classList.add('active');
-    }));
-  });
+  const lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.innerHTML = '<img alt="">';
+  document.body.appendChild(lb);
+  document.querySelectorAll('.zoomable').forEach(im => im.addEventListener('click', () => {
+    lb.querySelector('img').src = im.src;
+    lb.classList.add('open');
+  }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
   const bars = document.querySelectorAll('.skill-fill');
   const widths = Array.from(bars).map(b => b.style.width);
